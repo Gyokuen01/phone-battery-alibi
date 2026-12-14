@@ -21,16 +21,17 @@ MAX_CHARS = 200
 
 def validate(text):
     """Hold the line to the competition gate before writing it."""
-    words = text.split()
+    stripped = text.strip()
+    if not stripped:
+        raise ValueError("entry must not be blank")
+    if "\n" in stripped or "\r" in stripped:
+        raise ValueError("entry must be one line")
+    words = stripped.split()
     if not 1 <= len(words) <= MAX_WORDS:
         raise ValueError(f"entry must be 1-{MAX_WORDS} words, got {len(words)}")
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError(f"entry must be 1-{MAX_CHARS} chars, got {len(text)}")
-    if "\n" in text.strip():
-        raise ValueError("entry must be one line")
-    if not text.strip():
-        raise ValueError("entry must not be blank")
-    return text
+    if not 1 <= len(stripped) <= MAX_CHARS:
+        raise ValueError(f"entry must be 1-{MAX_CHARS} chars, got {len(stripped)}")
+    return stripped
 
 
 def output_path():
